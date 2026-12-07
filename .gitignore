@@ -29,3 +29,9 @@ __pycache__/
 
 # 一次性诊断产物（ab-preview.py 生成的 A/B 对照图，可随时重新生成）
 tools/moss-render/ab-preview.png
+
+# 打包签名（不进仓库）
+.signing/
+
+# 旧图标备份（历史已在 git 中，无需重复入库）
+resources/icons/_old/

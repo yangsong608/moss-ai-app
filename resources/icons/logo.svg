@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!--
+    MOSS · 应用图标母版
+
+    设计约束（来自 src/styles/tokens.scss 的 MOSS 皮肤）：
+      · 底色 = --bg / --bg-grad (#050806 → #0d1512)，强调色 = --acc (#46e3a6)
+      · 字形取 MOSS 的 M，圆头笔画：72px 下仍可辨，且与启动动画的 mono 字重同族
+      · 所有笔画落在画布中央 66% 的安全区内：Android 自适应图标 / iOS 圆角裁切都不会切到字
+    改这里之后跑 resources/icons/render-icons.mjs 重新出各密度 PNG。
+  -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="46%" r="72%">
+      <stop offset="0%" stop-color="#13251d"/>
+      <stop offset="55%" stop-color="#0a1511"/>
+      <stop offset="100%" stop-color="#040706"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#46e3a6" stop-opacity="0.20"/>
+      <stop offset="65%" stop-color="#46e3a6" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#46e3a6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#9cf7d2"/>
+      <stop offset="45%" stop-color="#5cecb8"/>
+      <stop offset="100%" stop-color="#25a874"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="512" r="420" fill="url(#glow)"/>
+
+  <!-- 同一路径先模糊一层当自发光，再画实笔画：小尺寸下厚度更实，不会显灰 -->
+  <path d="M232 684 L232 340 L512 560 L792 340 L792 684"
+        fill="none" stroke="#46e3a6" stroke-opacity="0.35"
+        stroke-width="124" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)"/>
+  <path d="M232 684 L232 340 L512 560 L792 340 L792 684"
+        fill="none" stroke="url(#mark)"
+        stroke-width="124" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
